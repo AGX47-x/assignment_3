@@ -82,8 +82,8 @@ std::vector<bgf::Move<char>> infinityXO::get_valid_moves(char symbol) const
     return moves;
 }
 
-infinityConsole::infinityConsole() : bgf::ConsoleUI<char>(3) {};
-std::optional<bgf::Move<char>> infinityConsole::get_human_move(const bgf::Player<char> &player)
+infinityUI::infinityUI() : bgf::ConsoleUI<char>(3) {};
+std::optional<bgf::Move<char>> infinityUI::get_human_move(const bgf::Player<char> &player)
 {
     int x, y;
     std::cout << "\n"
@@ -99,7 +99,7 @@ std::optional<bgf::Move<char>> infinityConsole::get_human_move(const bgf::Player
 
     return bgf::Move<char>(x, y, player.get_symbol());
 };
-std::array<std::shared_ptr<bgf::Player<char>>, 2> infinityConsole::setup_players()
+std::array<std::shared_ptr<bgf::Player<char>>, 2> infinityUI::setup_players()
 {
     auto create_player = [this](const std::string &label, char symbol) -> std::shared_ptr<bgf::Player<char>>
     {
