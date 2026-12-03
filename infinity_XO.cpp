@@ -1,8 +1,8 @@
 #include "infinity_XO.h"
 #include <bits/stdc++.h>
 static constexpr char BLANK = ' ';
-XOboard::XOboard() : bgf::Board<char>(3, 3, BLANK) {};
-bool XOboard::update_board(const bgf::Move<char> &move)
+infinityXO::infinityXO() : bgf::Board<char>(3, 3, BLANK) {};
+bool infinityXO::update_board(const bgf::Move<char> &move)
 {
     int x = move.get_x();
     int y = move.get_y();
@@ -39,12 +39,12 @@ bool XOboard::update_board(const bgf::Move<char> &move)
     }
     return true;
 }
-bool XOboard::is_draw(const bgf::Player<char> &player) const
+bool infinityXO::is_draw(const bgf::Player<char> &player) const
 {
     (void)player;
     return false;
 }
-bool XOboard::is_win(const bgf::Player<char> &player) const
+bool infinityXO::is_win(const bgf::Player<char> &player) const
 {
     char s = player.get_symbol();
 
@@ -60,12 +60,12 @@ bool XOboard::is_win(const bgf::Player<char> &player) const
     return (board[0][0] == s && board[1][1] == s && board[2][2] == s) ||
            (board[0][2] == s && board[1][1] == s && board[2][0] == s);
 }
-std::unique_ptr<bgf::Board<char>> XOboard::clone() const
+std::unique_ptr<bgf::Board<char>> infinityXO::clone() const
 {
-    return std::make_unique<XOboard>(*this);
+    return std::make_unique<infinityXO>(*this);
 }
 
-std::vector<bgf::Move<char>> XOboard::get_valid_moves(char symbol) const
+std::vector<bgf::Move<char>> infinityXO::get_valid_moves(char symbol) const
 {
     std::vector<bgf::Move<char>> moves;
 
@@ -82,8 +82,8 @@ std::vector<bgf::Move<char>> XOboard::get_valid_moves(char symbol) const
     return moves;
 }
 
-XOConsoleUI::XOConsoleUI() : bgf::ConsoleUI<char>(3) {};
-std::optional<bgf::Move<char>> XOConsoleUI::get_human_move(const bgf::Player<char> &player)
+infinityConsole::infinityConsole() : bgf::ConsoleUI<char>(3) {};
+std::optional<bgf::Move<char>> infinityConsole::get_human_move(const bgf::Player<char> &player)
 {
     int x, y;
     std::cout << "\n"
@@ -99,7 +99,7 @@ std::optional<bgf::Move<char>> XOConsoleUI::get_human_move(const bgf::Player<cha
 
     return bgf::Move<char>(x, y, player.get_symbol());
 };
-std::array<std::shared_ptr<bgf::Player<char>>, 2> XOConsoleUI::setup_players()
+std::array<std::shared_ptr<bgf::Player<char>>, 2> infinityConsole::setup_players()
 {
     auto create_player = [this](const std::string &label, char symbol) -> std::shared_ptr<bgf::Player<char>>
     {
