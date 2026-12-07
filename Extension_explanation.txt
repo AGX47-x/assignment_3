@@ -1,0 +1,7 @@
+The X-O game extends BoardGame_Framework.h using inheritance and char templates without modifying the framework:
+
+1) ​Rules & AI: XOBoard inherits from bgf::Board<char> to manage the grid, win and draw checks, and board cloning, while XOMinimaxPlayer inherits from bgf::Player<char> to compute moves on cloned boards with zero console.
+
+2)​ Console Version: XOConsoleUI extends bgf::ConsoleUI<char> for terminal input and setup, and main.cpp runs the game loop from engine.run().
+
+3) ​Windows GUI Version: Reuses XOBoard, XOMinimaxPlayer, and GameEngine<char> without ConsoleUI, controlling the game from button clicks using engine.submit_move() and engine.step_ai().
