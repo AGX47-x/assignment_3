@@ -19,6 +19,6 @@ ID4:           20250422
 NAME4:         Omar Ashraf Mostafa Helal
 FILES4:        memory_XO.h, memory_XO.cpp
 
-GITHUB:        https://github.com/...
+GITHUB:        https://github.com/AGX47-x/assignment_3
 VIDEO_DESIGN:  https://youtube.com/...
 VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
