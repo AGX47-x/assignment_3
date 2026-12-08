@@ -1,0 +1,66 @@
+#include "BoardGame_Framework.h"
+#include "infinity_XO.h"
+#include "memory_XO.h"
+#include <iostream>
+#include <limits>
+
+using namespace std;
+
+void play_infinityXO()
+{
+    auto ui = make_shared<infinityUI>();
+    auto board = make_shared<infinityXO>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_memoryXO()
+{
+    auto ui = make_shared<memoryUI>();
+    auto board = make_shared<memoryXO>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+int main()
+{
+    while (true)
+    {
+        cout << "\n==============================\n"
+             << "            X-O's\n"
+             << "==============================\n"
+             << "1. Infinity X-O (3x3)\n"
+             << "2. Memory X-O (3x3)\n"
+             << "0. Exit\n"
+             << "Choose a game: ";
+
+        int choice;
+        if (!(cin >> choice))
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            continue;
+        }
+
+        if (choice == 0)
+            break;
+
+        switch (choice)
+        {
+        case 1:
+            play_infinityXO();
+            break;
+        case 2:
+            play_memoryXO();
+            break;
+        default:
+            cout << "Invalid choice. Try again.\n";
+            break;
+        }
+    }
+    return 0;
+}

@@ -1,0 +1,24 @@
+// File with team details and who did which part of the code
+SECTION:       S19,S20,S29,S30
+
+ZIP_FILE:      A3_S19,S20,S29,S30_Part1_Mahetab_20250092_20250277_20250398_20250422.zip
+
+ID1:           20250092
+NAME1:         Andrew Fawzy Mina
+FILES1:        infinity_XO.h, infinity_XO.cpp
+
+ID2:           20250277
+NAME2:         Samy Atef Masoud
+FILES2:        main.cpp
+
+ID3:           20250398
+NAME3:         Aly Sameh Mohamed
+FILES3:        UML Diagram (Report PDF)
+
+ID4:           20250422
+NAME4:         Omar Ashraf Mostafa Helal
+FILES4:        memory_XO.h, memory_XO.cpp
+
+GITHUB:        https://github.com/...
+VIDEO_DESIGN:  https://youtube.com/...
+VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)

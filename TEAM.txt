@@ -1,15 +1,15 @@
 // File with team details and who did which part of the code
-SECTION:       S05
+SECTION:       S19,S20,S29,S30
 
-ZIP_FILE:      CS213_A2_Part2_S05_ID1_ID2_ID3_ID4.zip
+ZIP_FILE:      A3_S19,S20,S29,S30_Part1_Mahetab_20250092_20250277_20250398_20250422.zip
 
 ID1:           20250092
 NAME1:         Andrew Fawzy Mina
 FILES1:        infinity_XO.h, infinity_XO.cpp
 
-ID2:          20250277
-NAME2:        Samy Atef Masoud
-FILES2:       main.cpp
+ID2:           20250277
+NAME2:         Samy Atef Masoud
+FILES2:        main.cpp
 
 ID3:           20250398
 NAME3:         Aly Sameh Mohamed
