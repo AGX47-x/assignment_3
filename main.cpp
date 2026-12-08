@@ -1,4 +1,3 @@
-// Menu implemented by: Samy Atef Masoud (20250277)
 #include "BoardGame_Framework.h"
 #include "infinity_XO.h"
 #include "memory_XO.h"
