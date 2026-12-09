@@ -9,6 +9,7 @@
 #include <vector>
 
 
+// MisereBoard
 // 3 in a row means losing
 class MisereBoard : public bgf::Board<char> {
 private:
@@ -50,6 +51,7 @@ public:
 };
 
 
+// MisereUI
 // makes the user choose (Human or Random Computer or Smart AI)
 class MisereUI : public bgf::ConsoleUI<char> {
 public:
