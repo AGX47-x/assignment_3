@@ -1,8 +1,10 @@
 #include "BoardGame_Framework.h"
 #include "infinity_XO.h"
 #include "memory_XO.h"
+#include "MisereTicTacToe.h"
 #include <iostream>
 #include <limits>
+#include <memory>
 
 using namespace std;
 
@@ -26,6 +28,16 @@ void play_memoryXO()
     game.run();
 }
 
+void play_misereXO()
+{
+    auto ui = make_shared<MisereUI>();
+    auto board = make_shared<MisereBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main()
 {
     while (true)
@@ -35,6 +47,7 @@ int main()
              << "==============================\n"
              << "1. Infinity X-O (3x3)\n"
              << "2. Memory X-O (3x3)\n"
+             << "3. Misere X-O (3x3)\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -56,6 +69,9 @@ int main()
             break;
         case 2:
             play_memoryXO();
+            break;
+        case 3:
+            play_misereXO();
             break;
         default:
             cout << "Invalid choice. Try again.\n";
