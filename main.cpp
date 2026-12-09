@@ -2,6 +2,7 @@
 #include "infinity_XO.h"
 #include "memory_XO.h"
 #include "MisereTicTacToe.h"
+#include "DiamondTicTacToe.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -38,6 +39,16 @@ void play_misereXO()
     game.run();
 }
 
+void play_diamondXO()
+{
+    auto ui = make_shared<DiamondUI>();
+    auto board = make_shared<DiamondBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main()
 {
     while (true)
@@ -48,6 +59,7 @@ int main()
              << "1. Infinity X-O (3x3)\n"
              << "2. Memory X-O (3x3)\n"
              << "3. Misere X-O (3x3)\n"
+             << "4. Diamond X-O (5x5)\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -72,6 +84,9 @@ int main()
             break;
         case 3:
             play_misereXO();
+            break;
+        case 4:
+            play_diamondXO();
             break;
         default:
             cout << "Invalid choice. Try again.\n";
