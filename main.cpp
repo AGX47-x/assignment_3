@@ -3,6 +3,8 @@
 #include "memory_XO.h"
 #include "MisereTicTacToe.h"
 #include "DiamondTicTacToe.h"
+#include "FourByFourXO.h"
+#include "PyramidXO.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -49,6 +51,26 @@ void play_diamondXO()
     game.run();
 }
 
+void play_fourByFourXO()
+{
+    auto ui = make_shared<FourByFourUI>();
+    auto board = make_shared<FourByFourBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_pyramidXO()
+{
+    auto ui = make_shared<PyramidUI>();
+    auto board = make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main()
 {
     while (true)
@@ -60,6 +82,8 @@ int main()
              << "2. Memory X-O (3x3)\n"
              << "3. Misere X-O (3x3)\n"
              << "4. Diamond X-O (5x5)\n"
+             << "5. 4x4 X-O (4x4)\n"
+             << "6. Pyramid X-O (3x5)\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -87,6 +111,12 @@ int main()
             break;
         case 4:
             play_diamondXO();
+            break;
+        case 5:
+            play_fourByFourXO();
+            break;
+        case 6:
+            play_pyramidXO();
             break;
         default:
             cout << "Invalid choice. Try again.\n";
