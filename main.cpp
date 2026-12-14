@@ -8,6 +8,8 @@
 #include "FiveByFiveTicTacToe.h"
 #include "WordTicTacToe.h"
 #include "NumericalTicTacToe.h"
+#include "SUS_XO.h"
+#include "ConnectFour.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -108,6 +110,31 @@ void play_numericalXO()
     game.run();
 }
 
+void play_susXO()
+{
+    auto ui = make_shared<SUSConsoleUI>();
+    auto board = make_shared<SUSBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+
+    cout << "Final SUS count -> "
+         << players[0]->get_name() << ": " << board->get_p1_sus()
+         << " | "
+         << players[1]->get_name() << ": " << board->get_p2_sus() << "\n";
+}
+
+void play_connectFour()
+{
+    auto ui = make_shared<ConnectFourUI>();
+    auto board = make_shared<ConnectFourBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main()
 {
     while (true)
@@ -124,6 +151,8 @@ int main()
              << "7. 5x5 X-O (5x5)\n"
              << "8. Word X-O (3x3)\n"
              << "9. Numerical X-O (3x3)\n"
+             << "10. SUS (3x3)\n"
+             << "11. Connect Four (6x7)\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -166,6 +195,12 @@ int main()
             break;
         case 9:
             play_numericalXO();
+            break;
+        case 10:
+            play_susXO();
+            break;
+        case 11:
+            play_connectFour();
             break;
         default:
             cout << "Invalid choice. Try again.\n";
