@@ -1,0 +1,1 @@
+g++ -std=c++17 -Wall -Wextra main.cpp SUS_XO.cpp ConnectFour.cpp infinity_XO.cpp memory_XO.cpp MisereTicTacToe.cpp DiamondTicTacToe.cpp FourByFourXO.cpp PyramidXO.cpp FiveByFiveTicTacToe.cpp WordTicTacToe.cpp NumericalTicTacToe.cpp -o game
