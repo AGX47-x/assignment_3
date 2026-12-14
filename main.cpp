@@ -7,6 +7,7 @@
 #include "PyramidXO.h"
 #include "FiveByFiveTicTacToe.h"
 #include "WordTicTacToe.h"
+#include "NumericalTicTacToe.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -97,6 +98,16 @@ void play_wordXO()
     game.run();
 }
 
+void play_numericalXO()
+{
+    auto ui = make_shared<NumericalConsoleUI>();
+    auto board = make_shared<NumericalBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<int> game(board, players, ui);
+    game.run();
+}
+
 int main()
 {
     while (true)
@@ -112,6 +123,7 @@ int main()
              << "6. Pyramid X-O (3x5)\n"
              << "7. 5x5 X-O (5x5)\n"
              << "8. Word X-O (3x3)\n"
+             << "9. Numerical X-O (3x3)\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -151,6 +163,9 @@ int main()
             break;
         case 8:
             play_wordXO();
+            break;
+        case 9:
+            play_numericalXO();
             break;
         default:
             cout << "Invalid choice. Try again.\n";
