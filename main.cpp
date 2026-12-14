@@ -5,6 +5,8 @@
 #include "DiamondTicTacToe.h"
 #include "FourByFourXO.h"
 #include "PyramidXO.h"
+#include "FiveByFiveTicTacToe.h"
+#include "WordTicTacToe.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -71,6 +73,30 @@ void play_pyramidXO()
     game.run();
 }
 
+void play_fiveByFiveXO()
+{
+    auto ui = make_shared<FiveByFiveConsoleUI>();
+    auto board = make_shared<FiveByFiveBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_wordXO()
+{
+    auto ui = make_shared<WordConsoleUI>();
+    auto board = make_shared<WordBoard>("dic.txt");
+    if (!board->has_dictionary())
+    {
+        cout << "Warning: dic.txt was not loaded or is empty.\n";
+    }
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main()
 {
     while (true)
@@ -84,6 +110,8 @@ int main()
              << "4. Diamond X-O (5x5)\n"
              << "5. 4x4 X-O (4x4)\n"
              << "6. Pyramid X-O (3x5)\n"
+             << "7. 5x5 X-O (5x5)\n"
+             << "8. Word X-O (3x3)\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -117,6 +145,12 @@ int main()
             break;
         case 6:
             play_pyramidXO();
+            break;
+        case 7:
+            play_fiveByFiveXO();
+            break;
+        case 8:
+            play_wordXO();
             break;
         default:
             cout << "Invalid choice. Try again.\n";
