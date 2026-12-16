@@ -1,0 +1,39 @@
+Game 3 (Word Tic-Tac-Toe):
+Hard & special things about this game: Reading valid 3-letter words from dic.txt, letting players place any letter instead of X/O, and tuning the minimax AI to pick good letters without taking too long was hard.
+Inheritance: WordBoard inherits from bgf::Board<char>, WordSmartAI inherits from bgf::Player<char>, WordConsoleUI inherits from bgf::ConsoleUI<char>.
+Polymorphism: bgf::GameEngine<char> works through the base class pointers (Board<char>, Player<char>, UI<char>) and calls our overridden update_board(), is_win(), is_draw(), and choose_move() at runtime.
+Encapsulation: The dictionary set, empty_cell_, and helper functions (clean_word, check_three, minimax, candidate_letters) are kept private so only the game rules are exposed.
+Abstraction: Used in the abstract base classes (Board<char>, Player<char>, UI<char>), hiding dictionary lookups and AI search behind simple public functions.
+The game has 3 classes:
+WordBoard (inherits from bgf::Board<char>):
+Responsible for initializing the 3x3 board, loading dic.txt, validating letter moves, and checking if any row, column, or diagonal forms a valid 3-letter word.
+WordSmartAI (inherits from bgf::Player<char>):
+Responsible for the smart AI player, using minimax() with Alpha-Beta pruning and candidate_letters() inside choose_move() to pick the best letter and position.
+WordConsoleUI (inherits from bgf::ConsoleUI<char>):
+Responsible for setting up players via setup_players() and reading row, column, and letter input from human players.
+
+Game 4 (5x5 Tic-Tac-Toe):
+Hard & special things about this game: Making the game keep going until 24 moves instead of stopping at the first 3-in-a-row, and counting every 3-in-a-row across rows, columns, and diagonals at the end was tricky, as well as keeping the minimax AI fast on a 5x5 grid.
+Inheritance: FiveByFiveBoard inherits from bgf::Board<char>, FiveByFiveSmartAI inherits from bgf::Player<char>, FiveByFiveConsoleUI inherits from bgf::ConsoleUI<char>.
+Polymorphism: bgf::GameEngine<char> interacts with the base classes (Board<char>, Player<char>, UI<char>) and calls the overridden update_board(), is_win(), is_draw(), and choose_move() at runtime.
+Encapsulation: Player symbols, empty_cell_, and the minimax() search helper are kept private, exposing only the methods needed by the engine.
+Abstraction: Used in the base classes (Board<char>, Player<char>, UI<char>), hiding the 24-move counter, sequence counting, and Alpha-Beta search behind clean functions.
+The game has 3 classes:
+FiveByFiveBoard (inherits from bgf::Board<char>):
+Responsible for the 5x5 board setup, validating moves, counting 3-in-a-row sequences via count_three_in_a_row(), and deciding win/draw after 24 moves.
+FiveByFiveSmartAI (inherits from bgf::Player<char>):
+Responsible for the smart AI player, cloning the board and running depth-limited minimax() with Alpha-Beta pruning in choose_move().
+FiveByFiveConsoleUI (inherits from bgf::ConsoleUI<char>):
+Responsible for player setup through setup_players() and reading row and column inputs (0-4) for human turns.
+
+Game 5 (Numerical Tic-Tac-Toe):
+Hard & special things about this game: Making sure Player 1 only plays odd numbers and Player 2 only plays even numbers without repeating any number, checking lines that sum to 15, and working with int instead of char needed careful validation.
+Inheritance: NumericalBoard inherits from bgf::Board<int>, NumericalConsoleUI inherits from bgf::ConsoleUI<int>.
+Polymorphism: bgf::GameEngine<int> works with the base interfaces (Board<int>, Player<int>, UI<int>) and automatically calls our overridden update_board(), is_win(), is_draw(), and get_human_move() at runtime.
+Encapsulation: The used_numbers_ array, empty_cell_, and is_allowed_for_symbol() helper are kept private while keeping board rules public.
+Abstraction: Used in the base classes (Board<int>, UI<int>), hiding parity validation, used-number tracking, and sum-of-15 checks behind simple methods.
+The game has 2 classes:
+NumericalBoard (inherits from bgf::Board<int>):
+Responsible for the 3x3 integer grid, tracking used numbers, enforcing odd/even turns, and checking if any line sums to 15.
+NumericalConsoleUI (inherits from bgf::ConsoleUI<int>):
+Responsible for setting up both players with their number pools and reading row, column, and number inputs from human players.
