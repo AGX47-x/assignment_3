@@ -1,0 +1,19 @@
+Code review for FourByFourXO & PyramidXO games:
+
+
+1) How I reviewed the code:
+- I checked the OOP princples (A PIE) and OOP design.
+- I traced the code and edge cases.
+- I checked the smart AI implementation.
+
+2) Code quality & strengths:
+- The OOP is used correctly(inheriting correctly without modifying the BoardGame_Framework.h).
+- The code has solid & strong validation.
+- The smart AI implementation was good(using the minmax algorithm was the right choice).
+
+3) Errors & issues found:
+- He writes "using namespace std;" in the header files, this can cause naming conflicts, so it should be moved to the cpp files only.
+- Code duplication: has_three() inside FourByFourSmartPlayer and PyramidSmartPlayer duplicates the exact win checking logic already written in FourByFourBoard::is_win() and PyramidBoard::is_win().
+
+
+Overall, both games are well-structured, functionally strong, and meet all framework requirements properly.
