@@ -1,0 +1,14 @@
+Code review for DiamondTicTacToe & MisereTicTacToe games:
+1) How I reviewed the code:
+I checked the OOP princples (A PIE) and OOP design.
+I traced the code and edge cases.
+I checked the smart AI implementation.
+2) Code quality & strengths:
+The OOP is used correctly (inheriting from bgf::Board<char>, bgf::Player<char>, and bgf::ConsoleUI<char> without modifying BoardGame_Framework.h).
+The code has strong input and move validation, including diamond bounds checks and input stream error handling.
+The smart AI implementation is well-structured, using Minimax with Alpha-Beta pruning, depth control, and move ordering in DiamondSmartPlayer as well as inverted scoring for Misere rules in MisereSmartPlayer.
+3) Errors & issues found:
+Hardcoded symbols in DiamondBoard::is_draw: checks 'X' and 'O' directly instead of using player symbols dynamically (player.get_symbol() and the opponent symbol).
+Code duplication: is_diamond_cell() and has_diamond_win() in DiamondSmartPlayer repeat logic already present in DiamondBoard, and has_three_in_a_row() in MisereSmartPlayer repeats the win-line check from MisereBoard.
+Unused parameter: player in MisereBoard::is_draw() is unused.
+Overall, both games are well-structured, functionally strong, and meet the framework requirements properly.
