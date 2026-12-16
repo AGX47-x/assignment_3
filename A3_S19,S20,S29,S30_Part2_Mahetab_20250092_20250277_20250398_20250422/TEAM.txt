@@ -1,23 +1,23 @@
 // File with team details and who did which part of the code
 SECTION:       S19,S20,S29,S30
 
-ZIP_FILE:      A3_S19,S20,S29,S30_Part1_Mahetab_20250092_20250277_20250398_20250422.zip
+ZIP_FILE:      A3_S19,S20,S29,S30_Part2_Mahetab_20250092_20250277_20250398_20250422.zip
 
 ID1:           20250092
 NAME1:         Andrew Fawzy Mina
-FILES1:        infinity_XO.h, infinity_XO.cpp
+FILES1:        infinity_XO, SUS_XO, ConnectFour
 
 ID2:           20250277
 NAME2:         Samy Atef Masoud
-FILES2:        main.cpp
+FILES2:        WordTicTacToe, FiveByFiveTicTacToe, NumericalTicTacToe
 
 ID3:           20250398
 NAME3:         Aly Sameh Mohamed
-FILES3:        UML Diagram (Report PDF)
+FILES3:        UML Diagram, MisereTicTacToe, DiamondTicTacToe
 
 ID4:           20250422
 NAME4:         Omar Ashraf Mostafa Helal
-FILES4:        memory_XO.h, memory_XO.cpp
+FILES4:        memory_XO, FourByFourXO, PyramidXO
 
 GITHUB:        https://github.com/AGX47-x/assignment_3
 VIDEO_DESIGN:  https://youtube.com/...
