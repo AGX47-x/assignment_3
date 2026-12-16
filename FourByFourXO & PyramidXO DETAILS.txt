@@ -1,0 +1,46 @@
+Game 1 (4x4 Tic-Tac-Toe):
+
+- Hard & special things about this game: Moving existing pieces to adjacent empty cells instead of placing new ones made move validation and undo_move() harder, and the large search space required Alpha-Beta pruning with a depth limit (depth 5) and heuristic evaluation in the smart AI.
+
+- Inheritance: FourByFourBoard inherits from bgf::Board<char>, FourByFourSmartPlayer inherits from bgf::Player<char>, and FourByFourUI inherits from bgf::ConsoleUI<char>.
+
+- Polymorphism: bgf::GameEngine<char> uses base class pointers to call the overridden update_board(), is_win(), and choose_move() functions at runtime for Human, Random, or Smart AI.
+
+- Encapsulation: Board grid (board, blank_symbol) and helper functions (has_three(), minimax(), evaluate()) are kept private/protected, exposing only public engine methods.
+
+- Abstraction: Base classes (bgf::Board<char>, bgf::Player<char>, bgf::ConsoleUI<char>) hide game rules and AI search behind simple virtual functions.
+
+- The game has 3 classes:
+
+1) FourByFourBoard (inherits from bgf::Board<char>):
+Initializes the 4x4 grid with starting X/O pieces, validates adjacent orthogonal moves via update_board(), checks 3-in-a-row wins in is_win(), and implements undo_move() and clone().
+
+2) FourByFourSmartPlayer (inherits from bgf::Player<char>):
+Implements the smart AI player in choose_move() using depth-limited Minimax (depth 5), Alpha-Beta pruning, and a heuristic function.
+
+3) FourByFourUI (inherits from bgf::ConsoleUI<char>):
+Creates Human, Random, or Smart AI players and reads source/destination coordinates (from_x, from_y, to_x, to_y) from the console.
+
+
+Game 2 (Pyramid Tic-Tac-Toe):
+
+- Hard & special things about this game: Fitting a pyramid inside a 3x5 grid required filtering valid pyramid cells from blocked corners in every move and win check, plus clean state undo for full-depth Alpha-Beta Minimax.
+
+- Inheritance: PyramidBoard inherits from bgf::Board<char>, PyramidSmartPlayer inherits from bgf::Player<char>, and PyramidUI inherits from bgf::ConsoleUI<char>.
+
+- Polymorphism: bgf::GameEngine<char> calls the overridden update_board(), is_win(), is_draw(), and choose_move() functions at runtime regardless of player type.
+
+- Encapsulation: Board grid and helper functions (is_valid_cell(), minimax()) are kept private/protected, keeping only required framework methods public.
+
+- Abstraction: Base classes (bgf::Board<char>, bgf::Player<char>, bgf::ConsoleUI<char>) separate pyramid rules and AI search from the game engine.
+
+- The game has 3 classes:
+
+1) PyramidBoard (inherits from bgf::Board<char>):
+Initializes the 3x5 grid with 9 valid pyramid cells, blocks corners via is_valid_cell(), checks 3-in-a-row wins/draws in is_win() and is_draw(), and implements undo_move() and clone().
+
+2) PyramidSmartPlayer (inherits from bgf::Player<char>):
+Implements the smart AI player in choose_move() using full-depth Minimax with Alpha-Beta pruning across the 9 pyramid cells.
+
+3) PyramidUI (inherits from bgf::ConsoleUI<char>):
+Sets up Human, Random, or Smart AI players and reads validated row and column inputs from the console.

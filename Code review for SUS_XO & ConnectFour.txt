@@ -1,0 +1,21 @@
+Code review for SUS_XO & ConnectFour games:
+
+
+1) How I reviewed the code:
+- I checked the OOP principles (A PIE) and proper inheritance from BoardGame_Framework.h.
+- I traced the board logic, win/draw conditions, and edge cases in both games.
+- I compiled and tested both games in the console against Human, Random, and AI players.
+
+2) Code quality & strengths:
+- Clean OOP design separating board, AI, and UI classes without modifying BoardGame_Framework.h.
+- Solid game logic: new_sus_at() in SUS_XO counts S-U-S points accurately with undo_move(), and gravity drop with 4-in-a-row win check in ConnectFour works well.
+- Fast AI in ConnectFourAIPlayer using Alpha-Beta pruning and center-column move ordering.
+
+3) Errors & issues found:
+- Slow early AI in SUS_XO.cpp: SUSAIPlayer::minimax() searches to depth 6 without Alpha-Beta pruning, making early turns slow.
+- Symbol assumption in SUS_XO.cpp: is_win() and is_lose() assume Player 1 always holds 'S' instead of checking each player's symbol.
+- Draw bug in ConnectFour.cpp: is_draw() checks !is_win(player) for one player only, so at move 42 it can return draw even if the opponent won.
+- Minor input/casting issues: std::toupper() is called on char without casting to unsigned char, and ConnectFourUI prints no error message on invalid or full columns.
+
+
+Overall, both games are well-structured, functionally strong, and meet all framework requirements properly.
