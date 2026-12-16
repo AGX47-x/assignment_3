@@ -1,6 +1,6 @@
 Game 1 (Misere Tic-Tac-Toe):
 
-- Hard & special things about this game: Inverting standard Tic-Tac-Toe logic was hard in thinking, you had think in reverse way to win, also implementing the minmax algorithm in the smart AI was hard and needs a lot of thinking.
+- Hard & special things about this game: Inverting standard Tic-Tac-Toe logic was hard in thinking, you had to think in reverse way to win, also implementing the minmax algorithm in the smart AI was hard and needs a lot of thinking.
 
 - Inheritance: MisereBoard inherits from bgf::Board<char>, MisereSmartPlayer inherits from bgf::Player<char>, MisereUI inherits from bgf::ConsoleUI<char>.
 
